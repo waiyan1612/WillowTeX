@@ -1,0 +1,22 @@
+{
+  "name": "willowtex",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "docker compose up",
+    "build": "pnpm -r build",
+    "type-check": "pnpm -r type-check"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "uws": "github:uNetworking/uWebSockets.js#v20.59.0"
+    }
+  }
+}

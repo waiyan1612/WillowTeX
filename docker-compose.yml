@@ -1,0 +1,43 @@
+name: willowtex
+
+services:
+  server:
+    image: willowtex/server:latest
+    env_file: .env
+    expose:
+      - "1234"
+    restart: unless-stopped
+    networks:
+      - willowtex
+
+  worker:
+    image: willowtex/server:latest
+    command: ["node", "dist/worker.js"]
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - willowtex
+
+  compiler:
+    image: willowtex/compiler:latest
+    env_file: .env
+    expose:
+      - "3001"
+    restart: unless-stopped
+    networks:
+      - willowtex
+
+  web:
+    image: willowtex/web:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+      - compiler
+    restart: unless-stopped
+    networks:
+      - willowtex
+
+networks:
+  willowtex:
+    external: true

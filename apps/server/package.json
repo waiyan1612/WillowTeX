@@ -1,0 +1,27 @@
+{
+  "name": "@willowtex/server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "tsx watch src/server.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "build": "tsc",
+    "start:server": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@y/redis": "^0.1.6",
+    "y-protocols": "^1.0.0",
+    "uws": "github:uNetworking/uWebSockets.js#v20.59.0",
+    "pg": "^8.11.0",
+    "pino": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  }
+}
